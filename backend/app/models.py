@@ -4,7 +4,7 @@ Core data models for the RepoInsight application.
 
 import enum
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from sqlmodel import Field, SQLModel, JSON, Column
@@ -36,8 +36,8 @@ class Job(SQLModel, table=True):
     result: Optional[dict] = Field(default=None, sa_column=Column(JSON))
     model_id: Optional[str] = Field(default="llama-3.2-1b")
     model_path: Optional[str] = Field(default=None)
-    created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
-    updated_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), nullable=False)
 
 
 class JobCreate(SQLModel):

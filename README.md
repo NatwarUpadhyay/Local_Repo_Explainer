@@ -142,7 +142,35 @@ LocalRepoExplainer/
 - **Frontend:** Next.js 14, React, TypeScript
 - **AI Engine:** llama-cpp-python with Chain-of-Thought prompting, GGUF models
 - **Agent Communication:** Redis message queue for multi-agent coordination
-- **Intelligent Parsers:** tree-sitter with autonomous language detection (20+ languages)
+- **Dependency parsers:** Python, JavaScript, Go, Rust, and Java manifest parsers
+
+### Request flow
+
+```mermaid
+flowchart LR
+  UI[Next.js UI] -->|create job| API[FastAPI: backend/app]
+  API --> DB[(SQLite via SQLModel)]
+  API -->|Celery task| W[Celery worker]
+  W --> P[Parsers: Python, JS, Go, Rust, Java]
+  W --> LLM[llama-cpp-python local model]
+  W --> DB
+  UI -->|poll job status| API
+```
+
+---
+
+## 🧪 Tests
+
+The backend test suite covers the jobs API and the Go, Rust, and Java manifest
+parsers:
+
+```bash
+pip install -r backend/requirements.txt pytest pytest-mock python-multipart toml
+pytest backend/tests -q      # 13 tests
+```
+
+CI runs `pytest backend/tests` and `ruff check` on the backend, plus the
+frontend lint.
 
 ---
 

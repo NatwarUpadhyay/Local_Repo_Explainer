@@ -7,3 +7,5 @@ redis
 requests
 sqlmodel
 llama-cpp-python
+python-multipart
+toml

@@ -11,6 +11,7 @@ To run these tests:
 import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
+from sqlalchemy.pool import StaticPool
 
 # Adjust the import path based on how you run pytest.
 # If running from the project root, you might need to adjust PYTHONPATH
@@ -22,7 +23,12 @@ from backend.app.models import JobStatus
 # --- Test Database Setup ---
 # Use an in-memory SQLite database for testing to ensure tests are isolated and fast.
 DATABASE_URL = "sqlite:///:memory:"
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+# StaticPool keeps one shared connection so the TestClient thread sees the tables.
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False},
+    poolclass=StaticPool,
+)
 
 
 # --- Dependency Override ---

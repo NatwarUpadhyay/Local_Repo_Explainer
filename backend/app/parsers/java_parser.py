@@ -3,11 +3,10 @@ Java dependency parser.
 Handles: pom.xml (Maven), build.gradle (Gradle)
 """
 
+import logging
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import List
-import logging
 
 from .base_parser import BaseParser, Dependency
 
@@ -17,13 +16,13 @@ logger = logging.getLogger(__name__)
 class JavaParser(BaseParser):
     """Parser for Java projects."""
 
-    def get_manifest_files(self) -> List[str]:
+    def get_manifest_files(self) -> list[str]:
         return ["pom.xml", "build.gradle", "build.gradle.kts"]
 
-    def get_file_extensions(self) -> List[str]:
+    def get_file_extensions(self) -> list[str]:
         return [".java", ".kt"]  # Include Kotlin
 
-    def parse_manifest(self, file_path: Path) -> List[Dependency]:
+    def parse_manifest(self, file_path: Path) -> list[Dependency]:
         """Parse Java manifest files."""
         if not file_path.exists():
             return []
@@ -41,7 +40,7 @@ class JavaParser(BaseParser):
 
         return []
 
-    def _parse_pom_xml(self, file_path: Path) -> List[Dependency]:
+    def _parse_pom_xml(self, file_path: Path) -> list[Dependency]:
         """Parse Maven pom.xml file."""
         deps = []
 
@@ -92,7 +91,7 @@ class JavaParser(BaseParser):
 
         return deps
 
-    def _parse_build_gradle(self, file_path: Path) -> List[Dependency]:
+    def _parse_build_gradle(self, file_path: Path) -> list[Dependency]:
         """Parse Gradle build.gradle file."""
         deps = []
 
@@ -145,7 +144,7 @@ class JavaParser(BaseParser):
 
         return deps
 
-    def parse_imports(self, file_path: Path) -> List[str]:
+    def parse_imports(self, file_path: Path) -> list[str]:
         """Parse Java/Kotlin file and extract import statements."""
         try:
             with open(file_path, "r", encoding="utf-8") as f:

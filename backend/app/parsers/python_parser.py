@@ -3,12 +3,12 @@ Python dependency parser.
 Handles: requirements.txt, pyproject.toml, setup.py, Pipfile
 """
 
-import re
 import ast
-import toml
-from pathlib import Path
-from typing import List
 import logging
+import re
+from pathlib import Path
+
+import toml
 
 from .base_parser import BaseParser, Dependency
 
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 class PythonParser(BaseParser):
     """Parser for Python projects."""
 
-    def get_manifest_files(self) -> List[str]:
+    def get_manifest_files(self) -> list[str]:
         return [
             "requirements.txt",
             "pyproject.toml",
@@ -27,10 +27,10 @@ class PythonParser(BaseParser):
             "setup.cfg",
         ]
 
-    def get_file_extensions(self) -> List[str]:
+    def get_file_extensions(self) -> list[str]:
         return [".py"]
 
-    def parse_manifest(self, file_path: Path) -> List[Dependency]:
+    def parse_manifest(self, file_path: Path) -> list[Dependency]:
         """Parse Python manifest files."""
         if not file_path.exists():
             return []
@@ -52,7 +52,7 @@ class PythonParser(BaseParser):
 
         return []
 
-    def _parse_requirements_txt(self, file_path: Path) -> List[Dependency]:
+    def _parse_requirements_txt(self, file_path: Path) -> list[Dependency]:
         """Parse requirements.txt file."""
         deps = []
 
@@ -80,7 +80,7 @@ class PythonParser(BaseParser):
 
         return deps
 
-    def _parse_pyproject_toml(self, file_path: Path) -> List[Dependency]:
+    def _parse_pyproject_toml(self, file_path: Path) -> list[Dependency]:
         """Parse pyproject.toml file."""
         deps = []
 
@@ -139,7 +139,7 @@ class PythonParser(BaseParser):
 
         return deps
 
-    def _parse_pipfile(self, file_path: Path) -> List[Dependency]:
+    def _parse_pipfile(self, file_path: Path) -> list[Dependency]:
         """Parse Pipfile."""
         deps = []
 
@@ -179,7 +179,7 @@ class PythonParser(BaseParser):
 
         return deps
 
-    def _parse_setup_py(self, file_path: Path) -> List[Dependency]:
+    def _parse_setup_py(self, file_path: Path) -> list[Dependency]:
         """Parse setup.py (simple extraction)."""
         deps = []
 
@@ -210,7 +210,7 @@ class PythonParser(BaseParser):
 
         return deps
 
-    def parse_imports(self, file_path: Path) -> List[str]:
+    def parse_imports(self, file_path: Path) -> list[str]:
         """Parse Python file and extract import statements."""
         imports = []
 
@@ -222,9 +222,8 @@ class PythonParser(BaseParser):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
                         imports.append(alias.name.split(".")[0])
-                elif isinstance(node, ast.ImportFrom):
-                    if node.module:
-                        imports.append(node.module.split(".")[0])
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    imports.append(node.module.split(".")[0])
         except Exception as e:
             logger.error(f"Error parsing imports from {file_path}: {e}")
 

@@ -10,14 +10,15 @@ To run these tests:
 """
 import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session, SQLModel, create_engine
 from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, SQLModel, create_engine
+
+from backend.app.database import get_db
 
 # Adjust the import path based on how you run pytest.
 # If running from the project root, you might need to adjust PYTHONPATH
 # or use a different import strategy.
 from backend.app.main import app
-from backend.app.database import get_db
 from backend.app.models import JobStatus
 
 # --- Test Database Setup ---

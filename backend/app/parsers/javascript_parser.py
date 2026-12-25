@@ -4,10 +4,9 @@ Handles: package.json, package-lock.json, yarn.lock
 """
 
 import json
+import logging
 import re
 from pathlib import Path
-from typing import List
-import logging
 
 from .base_parser import BaseParser, Dependency
 
@@ -17,13 +16,13 @@ logger = logging.getLogger(__name__)
 class JavaScriptParser(BaseParser):
     """Parser for JavaScript/TypeScript projects."""
 
-    def get_manifest_files(self) -> List[str]:
+    def get_manifest_files(self) -> list[str]:
         return ["package.json", "package-lock.json", "yarn.lock"]
 
-    def get_file_extensions(self) -> List[str]:
+    def get_file_extensions(self) -> list[str]:
         return [".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"]
 
-    def parse_manifest(self, file_path: Path) -> List[Dependency]:
+    def parse_manifest(self, file_path: Path) -> list[Dependency]:
         """Parse JavaScript manifest files."""
         if not file_path.exists():
             return []
@@ -43,7 +42,7 @@ class JavaScriptParser(BaseParser):
 
         return []
 
-    def _parse_package_json(self, file_path: Path) -> List[Dependency]:
+    def _parse_package_json(self, file_path: Path) -> list[Dependency]:
         """Parse package.json file."""
         deps = []
 
@@ -85,7 +84,7 @@ class JavaScriptParser(BaseParser):
 
         return deps
 
-    def _parse_package_lock(self, file_path: Path) -> List[Dependency]:
+    def _parse_package_lock(self, file_path: Path) -> list[Dependency]:
         """Parse package-lock.json for exact versions."""
         deps = []
 
@@ -129,7 +128,7 @@ class JavaScriptParser(BaseParser):
 
         return deps
 
-    def _parse_yarn_lock(self, file_path: Path) -> List[Dependency]:
+    def _parse_yarn_lock(self, file_path: Path) -> list[Dependency]:
         """Parse yarn.lock file."""
         deps = []
 
@@ -154,7 +153,7 @@ class JavaScriptParser(BaseParser):
 
         return deps
 
-    def parse_imports(self, file_path: Path) -> List[str]:
+    def parse_imports(self, file_path: Path) -> list[str]:
         """Parse JavaScript/TypeScript file and extract import statements."""
         imports = []
 

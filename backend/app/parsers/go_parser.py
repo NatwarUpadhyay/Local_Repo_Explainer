@@ -3,10 +3,9 @@ Go dependency parser.
 Handles: go.mod, go.sum
 """
 
+import logging
 import re
 from pathlib import Path
-from typing import List
-import logging
 
 from .base_parser import BaseParser, Dependency
 
@@ -16,13 +15,13 @@ logger = logging.getLogger(__name__)
 class GoParser(BaseParser):
     """Parser for Go projects."""
 
-    def get_manifest_files(self) -> List[str]:
+    def get_manifest_files(self) -> list[str]:
         return ["go.mod", "go.sum"]
 
-    def get_file_extensions(self) -> List[str]:
+    def get_file_extensions(self) -> list[str]:
         return [".go"]
 
-    def parse_manifest(self, file_path: Path) -> List[Dependency]:
+    def parse_manifest(self, file_path: Path) -> list[Dependency]:
         """Parse Go manifest files."""
         if not file_path.exists():
             return []
@@ -40,7 +39,7 @@ class GoParser(BaseParser):
 
         return []
 
-    def _parse_go_mod(self, file_path: Path) -> List[Dependency]:
+    def _parse_go_mod(self, file_path: Path) -> list[Dependency]:
         """Parse go.mod file."""
         deps = []
         in_require_block = False
@@ -87,13 +86,13 @@ class GoParser(BaseParser):
 
         return deps
 
-    def _parse_go_sum(self, file_path: Path) -> List[Dependency]:
+    def _parse_go_sum(self, file_path: Path) -> list[Dependency]:
         """Parse go.sum for checksum verification (optional)."""
         # go.sum is mainly for checksums, go.mod has the actual deps
         # We can skip this or use it for validation
         return []
 
-    def parse_imports(self, file_path: Path) -> List[str]:
+    def parse_imports(self, file_path: Path) -> list[str]:
         """Parse Go file and extract import statements."""
         imports = []
         in_import_block = False

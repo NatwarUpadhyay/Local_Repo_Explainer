@@ -3,10 +3,10 @@ Rust dependency parser.
 Handles: Cargo.toml, Cargo.lock
 """
 
-import toml
-from pathlib import Path
-from typing import List
 import logging
+from pathlib import Path
+
+import toml
 
 from .base_parser import BaseParser, Dependency
 
@@ -16,13 +16,13 @@ logger = logging.getLogger(__name__)
 class RustParser(BaseParser):
     """Parser for Rust projects."""
 
-    def get_manifest_files(self) -> List[str]:
+    def get_manifest_files(self) -> list[str]:
         return ["Cargo.toml", "Cargo.lock"]
 
-    def get_file_extensions(self) -> List[str]:
+    def get_file_extensions(self) -> list[str]:
         return [".rs"]
 
-    def parse_manifest(self, file_path: Path) -> List[Dependency]:
+    def parse_manifest(self, file_path: Path) -> list[Dependency]:
         """Parse Rust manifest files."""
         if not file_path.exists():
             return []
@@ -40,7 +40,7 @@ class RustParser(BaseParser):
 
         return []
 
-    def _parse_cargo_toml(self, file_path: Path) -> List[Dependency]:
+    def _parse_cargo_toml(self, file_path: Path) -> list[Dependency]:
         """Parse Cargo.toml file."""
         deps = []
 
@@ -100,7 +100,7 @@ class RustParser(BaseParser):
 
         return deps
 
-    def _parse_cargo_lock(self, file_path: Path) -> List[Dependency]:
+    def _parse_cargo_lock(self, file_path: Path) -> list[Dependency]:
         """Parse Cargo.lock for exact versions."""
         deps = []
 
@@ -120,7 +120,7 @@ class RustParser(BaseParser):
 
         return deps
 
-    def parse_imports(self, file_path: Path) -> List[str]:
+    def parse_imports(self, file_path: Path) -> list[str]:
         """Parse Rust file and extract use statements."""
         try:
             with open(file_path, "r", encoding="utf-8") as f:

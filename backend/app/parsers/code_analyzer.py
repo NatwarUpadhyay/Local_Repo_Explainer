@@ -4,11 +4,11 @@ Extracts functions, classes, methods for multi-level graph visualization.
 """
 
 import ast
-import re
-from pathlib import Path
-from typing import List, Dict, Any
-from dataclasses import dataclass, asdict
 import logging
+import re
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -23,19 +23,19 @@ class CodeEntity:
     line_start: int
     line_end: int
     docstring: str = None
-    params: List[str] = None
+    params: list[str] = None
     returns: str = None
     complexity: int = 0  # Cyclomatic complexity
-    calls: List[str] = None  # Functions/methods it calls
+    calls: list[str] = None  # Functions/methods it calls
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 class PythonCodeAnalyzer:
     """Analyze Python code structure using AST."""
 
-    def analyze_file(self, file_path: Path) -> List[CodeEntity]:
+    def analyze_file(self, file_path: Path) -> list[CodeEntity]:
         """Extract all code entities from a Python file."""
         entities = []
 
@@ -151,7 +151,7 @@ class PythonCodeAnalyzer:
 
         return complexity
 
-    def _extract_function_calls(self, node: ast.FunctionDef) -> List[str]:
+    def _extract_function_calls(self, node: ast.FunctionDef) -> list[str]:
         """Extract all function calls within a function."""
         calls = []
 
@@ -170,7 +170,7 @@ class PythonCodeAnalyzer:
 class JavaScriptCodeAnalyzer:
     """Analyze JavaScript/TypeScript code structure using regex (simplified)."""
 
-    def analyze_file(self, file_path: Path) -> List[CodeEntity]:
+    def analyze_file(self, file_path: Path) -> list[CodeEntity]:
         """Extract code entities from JavaScript/TypeScript file."""
         entities = []
 
@@ -191,8 +191,8 @@ class JavaScriptCodeAnalyzer:
         return entities
 
     def _extract_functions(
-        self, content: str, lines: List[str], file_path: str
-    ) -> List[CodeEntity]:
+        self, content: str, lines: list[str], file_path: str
+    ) -> list[CodeEntity]:
         """Extract function declarations."""
         entities = []
 
@@ -225,8 +225,8 @@ class JavaScriptCodeAnalyzer:
         return entities
 
     def _extract_classes(
-        self, content: str, lines: List[str], file_path: str
-    ) -> List[CodeEntity]:
+        self, content: str, lines: list[str], file_path: str
+    ) -> list[CodeEntity]:
         """Extract class declarations."""
         entities = []
 

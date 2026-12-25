@@ -1,0 +1,4 @@
+# Parser code must keep going when one file cannot be parsed, so broad
+# `except Exception` blocks are intentional there.
+[lint.per-file-ignores]
+"backend/app/parsers/*" = ["BLE001"]

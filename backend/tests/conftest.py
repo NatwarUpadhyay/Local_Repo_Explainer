@@ -3,8 +3,8 @@
 Pytest configuration file for backend tests.
 This file is automatically loaded by pytest before running tests.
 """
-import sys
 import os
+import sys
 from unittest.mock import MagicMock
 
 # Set environment variable to use in-memory database for tests

@@ -39,6 +39,7 @@ interface ResultsViewProps {
       edges: Edge[];
       model_id?: string;
       model_path?: string;
+      vulnerability_analysis?: string;
     };
     repo_url: string;
     status: string;

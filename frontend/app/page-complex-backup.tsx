@@ -6,6 +6,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 // Lazy load the graph component for better performance
 const GraphExplorer = lazy(() => import("@/components/GraphExplorer"));
 
+// This backup page does not fetch graph data; pass empty graph props.
+const EMPTY_NODES: never[] = [];
+const EMPTY_EDGES: never[] = [];
+
 type InputMode = 'url' | 'upload';
 
 export default function Home() {
@@ -514,7 +518,7 @@ export default function Home() {
                   </div>
                 </div>
               }>
-                <GraphExplorer jobId={jobId} />
+                <GraphExplorer jobId={jobId} nodes={EMPTY_NODES} edges={EMPTY_EDGES} modelPath="" />
               </Suspense>
             </motion.div>
           )}

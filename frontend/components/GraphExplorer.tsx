@@ -48,7 +48,7 @@ export default function GraphExplorer({ nodes, edges, modelPath, jobId }: GraphE
     file: true,
     showEdges: true
   });
-  const animationFrameId = useRef<number>();
+  const animationFrameId = useRef<number | undefined>(undefined);
 
   // Chain-of-Thought: Analyze repository structure and create logical layout
   useEffect(() => {

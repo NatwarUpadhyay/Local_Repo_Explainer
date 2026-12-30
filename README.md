@@ -161,13 +161,16 @@ flowchart LR
 
 ## 🧪 Tests
 
-The backend test suite covers the jobs API and the Go, Rust, and Java manifest
-parsers:
+The backend test suite covers the jobs API (including upload type checks and
+archive path-traversal rejection) and the Go, Rust, and Java manifest parsers:
 
 ```bash
 pip install -r backend/requirements.txt pytest pytest-mock python-multipart toml
-pytest backend/tests -q      # 13 tests
+pytest backend/tests -q      # 16 tests
 ```
+
+Uploads are limited to 50 MB and extraction rejects paths that escape the upload
+directory, non-regular tar entries, and archives over 200 MB uncompressed.
 
 CI runs `pytest backend/tests` and `ruff check` on the backend, plus the
 frontend lint.

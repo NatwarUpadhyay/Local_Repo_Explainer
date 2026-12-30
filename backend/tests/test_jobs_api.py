@@ -130,6 +130,48 @@ def test_get_graph_for_incomplete_job(client: TestClient, mocker):
     assert "Job is not complete" in response.json()["detail"]
 
 
+def test_upload_rejects_bad_extension(client: TestClient):
+    response = client.post(
+        "/api/v1/jobs/upload",
+        files={"file": ("notes.txt", b"hello", "text/plain")},
+    )
+    assert response.status_code == 400
+
+
+def test_upload_accepts_zip_and_creates_job(client: TestClient, mocker):
+    import io
+    import zipfile
+
+    mocker.patch("backend.app.worker.analyze_repository_task.delay", mocker.MagicMock())
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zf:
+        zf.writestr("README.md", "# demo")
+        zf.writestr("src/app.py", "print('hi')")
+    response = client.post(
+        "/api/v1/jobs/upload",
+        files={"file": ("repo.zip", buffer.getvalue(), "application/zip")},
+    )
+    assert response.status_code == 201
+    data = response.json()
+    assert data["source_type"] == "upload"
+    assert data["repo_url"] == "local:repo.zip"
+
+
+def test_upload_rejects_zip_path_traversal(client: TestClient):
+    import io
+    import zipfile
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zf:
+        zf.writestr("../evil.txt", "escape")
+    response = client.post(
+        "/api/v1/jobs/upload",
+        files={"file": ("repo.zip", buffer.getvalue(), "application/zip")},
+    )
+    assert response.status_code == 400
+    assert "Unsafe archive path" in response.json()["detail"]
+
+
 def test_get_nonexistent_job(client: TestClient):
     """
     Tests that attempting to fetch a job with a non-existent UUID

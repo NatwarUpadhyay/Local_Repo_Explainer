@@ -58,6 +58,7 @@ class JobRead(SQLModel):
 
     id: uuid.UUID
     status: JobStatus
+    source_type: str
     repo_url: str
     progress: int
     result: Optional[dict] = None

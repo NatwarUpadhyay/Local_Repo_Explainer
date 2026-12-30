@@ -1,9 +1,11 @@
 # backend/app/main.py
 import logging
 import os
+import re
 from contextlib import asynccontextmanager
+from uuid import uuid4
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api import health, jobs, models, chat
@@ -59,7 +61,20 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
+
+REQUEST_ID_SAFE = re.compile(r"[^A-Za-z0-9._-]")
+
+
+@app.middleware("http")
+async def request_id_middleware(request: Request, call_next):
+    """Echo a safe client request id, or generate one, on every response."""
+    supplied = REQUEST_ID_SAFE.sub("", request.headers.get("X-Request-ID", ""))[:64]
+    request_id = supplied or uuid4().hex
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    return response
 
 # --- API Routers ---
 # Include the routers for different parts of the API.

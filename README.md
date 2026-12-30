@@ -157,20 +157,29 @@ flowchart LR
   UI -->|poll job status| API
 ```
 
+The full high-level design is in [docs/architecture.md](docs/architecture.md).
+The jobs API adds list with status filter and paging (`GET /api/v1/jobs/`),
+delete (`DELETE /api/v1/jobs/{id}`), stored result and graph reads
+(`/result`, `/graph`), retry for git jobs (`POST /api/v1/jobs/{id}/retry`), a real
+database query in the health check, and an `X-Request-ID` response header.
+
 ---
 
 ## 🧪 Tests
 
-The backend test suite covers the jobs API (including upload type checks and
-archive path-traversal rejection) and the Go, Rust, and Java manifest parsers:
+The backend test suite covers the jobs API (including upload type checks,
+archive path-traversal rejection, empty archives, and macOS junk skipping), the
+job list/delete/result/graph/retry routes, health and request id behavior, and
+the Go, Rust, and Java manifest parsers:
 
 ```bash
 pip install -r backend/requirements.txt pytest pytest-mock python-multipart toml
-pytest backend/tests -q      # 16 tests
+pytest backend/tests -q      # 24 tests
 ```
 
 Uploads are limited to 50 MB and extraction rejects paths that escape the upload
-directory, non-regular tar entries, and archives over 200 MB uncompressed.
+directory, non-regular tar entries, and archives over 200 MB uncompressed. An
+archive with no files is rejected.
 
 CI runs `pytest backend/tests` and `ruff check` on the backend, plus the
 frontend lint.
